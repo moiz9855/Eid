@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eid Mubarak</title>
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --gold-dark: #8a6820;
+      --deep: #0a0c14;
+      --deep2: #10142a;
+      --teal: #1a4a4a;
+      --cream: #f5ead0;
+      --glow: rgba(201,168,76,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--cream);
+      font-family: 'Raleway', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---- STARS ---- */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ---- LANTERNS ---- */
+    .lanterns {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 140px;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+    }
+
+    .lantern-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+    }
+
+    .lantern-wrap:nth-child(odd)  { animation: swing 4s ease-in-out infinite; }
+    .lantern-wrap:nth-child(even) { animation: swing 5s ease-in-out infinite reverse; }
+
+    @keyframes swing {
+      0%,100% { transform: rotate(-6deg); }
+      50%      { transform: rotate(6deg); }
+    }
+
+    .string {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      opacity: 0.6;
+    }
+
+    .lantern {
+      width: 22px;
+      height: 32px;
+      border-radius: 4px 4px 6px 6px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .lantern::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      animation: lanternGlow 2s ease-in-out infinite alternate;
+    }
+
+    .lantern::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%; transform: translateX(-50%);
+      width: 2px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 0 0 2px 2px;
+    }
+
+    .lantern-body {
+      width: 100%; height: 100%;
+      border-radius: 4px 4px 6px 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes lanternGlow {
+      from { box-shadow: 0 0 10px 4px currentColor; }
+      to   { box-shadow: 0 0 20px 8px currentColor; }
+    }
+
+    .l-red    { background: linear-gradient(135deg,#c0392b,#e74c3c); color: #e74c3c; }
+    .l-gold   { background: linear-gradient(135deg,#b8860b,#ffd700); color: #ffd700; }
+    .l-teal   { background: linear-gradient(135deg,#0d6e6e,#1abc9c); color: #1abc9c; }
+    .l-purple { background: linear-gradient(135deg,#6c2080,#a855f7); color: #a855f7; }
+    .l-green  { background: linear-gradient(135deg,#1a6b2a,#2ecc71); color: #2ecc71; }
+
+    /* ---- ROPE ---- */
+    .rope {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 60px;
+    }
+
+    /* Crescent Moon */
+    .moon-wrap {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin-bottom: 32px;
+      animation: moonFloat 5s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(201,168,76,0.6));
+    }
+
+    @keyframes moonFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    .moon {
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      position: absolute;
+      top: 15px; left: 15px;
+      box-shadow:
+        0 0 40px 10px rgba(201,168,76,0.4),
+        inset -10px -10px 20px rgba(0,0,0,0.3);
+    }
+
+    .moon::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: var(--deep);
+      border-radius: 50%;
+      top: 10px; left: 25px;
+      box-shadow: 0 0 20px 5px var(--deep);
+    }
+
+    .star-of-moon {
+      position: absolute;
+      top: 8px; right: 10px;
+      font-size: 24px;
+      color: var(--gold-light);
+      text-shadow: 0 0 10px var(--gold);
+      animation: twinkle 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.6; transform: scale(0.9) rotate(-5deg); }
+      to   { opacity: 1;   transform: scale(1.1) rotate(5deg); }
+    }
+
+    /* Arabic text */
+    .arabic {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(42px, 8vw, 80px);
+      color: var(--gold-light);
+      line-height: 1.2;
+      text-shadow:
+        0 0 20px rgba(201,168,76,0.6),
+        0 0 60px rgba(201,168,76,0.2);
+      animation: fadeUp 1s ease both;
+      margin-bottom: 6px;
+    }
+
+    .eid-title {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(28px, 5vw, 52px);
+      color: var(--gold);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      animation: fadeUp 1s 0.2s ease both;
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto 28px;
+      animation: fadeUp 1s 0.35s ease both;
+    }
+
+    .divider-line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .divider-line.right {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .divider-gem { color: var(--gold); font-size: 16px; }
+
+    .tagline {
+      font-size: clamp(13px, 2vw, 16px);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,234,208,0.7);
+      animation: fadeUp 1s 0.5s ease both;
+      margin-bottom: 48px;
+    }
+
+    /* Message card */
+    .message-card {
+      background: linear-gradient(135deg,
+        rgba(201,168,76,0.08),
+        rgba(26,74,74,0.12));
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px;
+      padding: 32px 40px;
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      animation: fadeUp 1s 0.7s ease both;
+      backdrop-filter: blur(6px);
+    }
+
+    .message-card::before,
+    .message-card::after {
+      content: '❋';
+      position: absolute;
+      color: var(--gold);
+      font-size: 20px;
+      opacity: 0.5;
+    }
+    .message-card::before { top: 12px; left: 16px; }
+    .message-card::after  { bottom: 12px; right: 16px; }
+
+    .message-card p {
+      font-size: clamp(14px, 2.2vw, 16px);
+      line-height: 1.9;
+      color: rgba(245,234,208,0.88);
+      font-weight: 300;
+    }
+
+    .message-card .highlight {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      animation: fadeUp 1s 1.2s ease both, bounce 2s 2s ease-in-out infinite;
+      color: rgba(201,168,76,0.5);
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(6px); }
+    }
+
+    /* ---- SECTION: PATTERNS ---- */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: 80px 24px;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 48px;
+      text-shadow: 0 0 20px rgba(201,168,76,0.4);
+    }
+
+    /* Dua cards */
+    .duas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .dua-card {
+      background: linear-gradient(145deg,
+        rgba(201,168,76,0.06),
+        rgba(10,12,20,0.8));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .dua-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.5);
+      box-shadow: 0 16px 40px rgba(201,168,76,0.1);
+    }
+
+    .dua-card .dua-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+    .dua-card .dua-arabic {
+      font-family: 'Scheherazade New', serif;
+      font-size: 22px;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .dua-card .dua-text {
+      font-size: 13px;
+      color: rgba(245,234,208,0.65);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ---- PATTERN STRIP ---- */
+    .pattern-strip {
+      width: 100%;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 12px,
+        rgba(201,168,76,0.3) 12px,
+        rgba(201,168,76,0.3) 14px
+      );
+      margin: 0;
+    }
+
+    /* ---- WISHES SECTION ---- */
+    .wishes-section {
+      position: relative;
+      z-index: 2;
+      padding: 80px 24px;
+      background: linear-gradient(180deg, transparent, rgba(26,74,74,0.1), transparent);
+    }
+
+    .wishes-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .wish-box {
+      background: linear-gradient(135deg,
+        rgba(201,168,76,0.1),
+        rgba(26,74,74,0.15));
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 20px;
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(201,168,76,0.03) 60deg, transparent 120deg);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    .wish-big {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(36px, 6vw, 64px);
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 16px;
+      position: relative;
+      text-shadow: 0 0 30px rgba(201,168,76,0.5);
+    }
+
+    .wish-sub {
+      font-size: clamp(13px, 2vw, 15px);
+      color: rgba(245,234,208,0.7);
+      line-height: 1.9;
+      position: relative;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    footer .footer-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+    footer p {
+      font-size: 13px;
+      color: rgba(245,234,208,0.4);
+      letter-spacing: 0.1em;
+    }
+    footer p span { color: var(--gold); }
+
+    /* ---- FIREWORK BUTTON ---- */
+    .firework-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 32px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--deep);
+      border: none;
+      border-radius: 50px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .firework-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.4);
+    }
+
+    .firework-btn:active { transform: scale(0.97); }
+
+    /* Fireworks canvas overlay */
+    #fw-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Decorative geometric corner */
+    .geo {
+      position: fixed;
+      width: 200px;
+      height: 200px;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .geo-tl { top: 0; left: 0; }
+    .geo-br { bottom: 0; right: 0; transform: rotate(180deg); }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: particleDrift linear infinite;
+    }
+
+    @keyframes particleDrift {
+      0%   { transform: translateY(100vh) rotate(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-20px) rotate(720deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .message-card { padding: 24px 20px; }
+      .wish-box { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Stars -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- Fireworks canvas -->
+<canvas id="fw-canvas"></canvas>
+
+<!-- Geo decorations -->
+<svg class="geo geo-tl" viewBox="0 0 200 200" fill="none">
+  <polygon points="0,0 200,0 0,200" fill="gold"/>
+  <polygon points="0,0 100,0 0,100" fill="none" stroke="gold" stroke-width="1"/>
+  <circle cx="0" cy="0" r="80" fill="none" stroke="gold" stroke-width="1"/>
+  <circle cx="0" cy="0" r="120" fill="none" stroke="gold" stroke-width="0.5"/>
+</svg>
+<svg class="geo geo-br" viewBox="0 0 200 200" fill="none">
+  <polygon points="0,0 200,0 0,200" fill="gold"/>
+  <polygon points="0,0 100,0 0,100" fill="none" stroke="gold" stroke-width="1"/>
+  <circle cx="0" cy="0" r="80" fill="none" stroke="gold" stroke-width="1"/>
+</svg>
+
+<!-- Lantern rope -->
+<div class="rope"></div>
+
+<!-- Lanterns -->
+<div class="lanterns" id="lanterns"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="moon-wrap">
+    <div class="moon"></div>
+    <span class="star-of-moon">★</span>
+  </div>
+
+  <div class="arabic">عيد مبارك</div>
+  <div class="eid-title">Eid Mubarak</div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-gem">✦</span>
+    <span class="divider-gem" style="font-size:20px">☪</span>
+    <span class="divider-gem">✦</span>
+    <div class="divider-line right"></div>
+  </div>
+
+  <p class="tagline">Wishing you joy, blessings &amp; peace</p>
+
+  <div class="message-card">
+    <p>
+      May this blessed <span class="highlight">Eid al-Adha</span> fill your home with warmth, 
+      your heart with gratitude, and your life with the mercy of Allah ﷻ.<br><br>
+      May your sacrifices be accepted, your duas be answered, 
+      and may you and your loved ones be surrounded by
+      <span class="highlight">happiness and barakah</span> always. 🌙
+    </p>
+    <button class="firework-btn" onclick="launchFireworks()">
+      🎆 Celebrate!
+    </button>
+  </div>
+
+  <div class="scroll-hint">↓ scroll ↓</div>
+</section>
+
+<div class="pattern-strip"></div>
+
+<!-- DUAS -->
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title">✦ Duas &amp; Blessings ✦</h2>
+    <div class="duas-grid">
+      <div class="dua-card">
+        <span class="dua-icon">🤲</span>
+        <span class="dua-arabic">تَقَبَّلَ اللّٰهُ مِنَّا وَمِنْكُمْ</span>
+        <span class="dua-text">Taqabbalallahu minna wa minkum — May Allah accept from us and from you</span>
+      </div>
+      <div class="dua-card">
+        <span class="dua-icon">☮️</span>
+        <span class="dua-arabic">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ</span>
+        <span class="dua-text">Peace be upon you and the mercy of Allah</span>
+      </div>
+      <div class="dua-card">
+        <span class="dua-icon">🌟</span>
+        <span class="dua-arabic">بَارَكَ اللّٰهُ فِيكُمْ</span>
+        <span class="dua-text">Barakallahu feekum — May Allah bless you all</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-strip"></div>
+
+<!-- WISHES -->
+<section class="wishes-section">
+  <div class="wishes-inner">
+    <h2 class="section-title">✦ From the Heart ✦</h2>
+    <div class="wish-box">
+      <span class="wish-big">عيد سعيد</span>
+      <p class="wish-sub">
+        On this beautiful day of <strong style="color:var(--gold-light)">Eid</strong>, may every prayer you've whispered in the dark 
+        be answered with light. May your family be healthy, your rizq be blessed, 
+        and may you always find yourself in the shade of Allah's mercy. 🕌<br><br>
+        <em style="color:var(--gold);opacity:0.8">Eid Mubarak from <strong style="color:var(--gold-light)">Moiz</strong>. 💛</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-emoji">🌙✨</span>
+  <p>Sent with love by <span>Moiz</span> · ☕ chai &amp; duas · Eid Mubarak 2026</p>
+</footer>
+
+<script>
+  /* ---- STARS ---- */
+  const sc = document.getElementById('stars-canvas');
+  const sctx = sc.getContext('2d');
+  let stars = [];
+
+  function resizeStars() {
+    sc.width = window.innerWidth;
+    sc.height = window.innerHeight;
+    stars = Array.from({ length: 180 }, () => ({
+      x: Math.random() * sc.width,
+      y: Math.random() * sc.height,
+      r: Math.random() * 1.4 + 0.3,
+      a: Math.random(),
+      speed: Math.random() * 0.008 + 0.003
+    }));
+  }
+
+  function drawStars() {
+    sctx.clearRect(0, 0, sc.width, sc.height);
+    const now = Date.now() / 1000;
+    stars.forEach(s => {
+      const alpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(now * s.speed * 60 + s.a * 100));
+      sctx.beginPath();
+      sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      sctx.fillStyle = `rgba(240,220,160,${alpha})`;
+      sctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+
+  window.addEventListener('resize', resizeStars);
+  resizeStars();
+  drawStars();
+
+  /* ---- LANTERNS ---- */
+  const lanternColors = ['l-red','l-gold','l-teal','l-purple','l-green','l-red','l-gold','l-teal','l-purple'];
+  const lanternSymbols = ['☪','★','✦','❋','☽'];
+  const lw = document.getElementById('lanterns');
+  const count = window.innerWidth < 500 ? 5 : 9;
+
+  for (let i = 0; i < count; i++) {
+    const wrap = document.createElement('div');
+    wrap.className = 'lantern-wrap';
+    wrap.innerHTML = `
+      <div class="string"></div>
+      <div class="lantern">
+        <div class="lantern-body ${lanternColors[i % lanternColors.length]}">
+          ${lanternSymbols[i % lanternSymbols.length]}
+        </div>
+      </div>`;
+    lw.appendChild(wrap);
+  }
+
+  /* ---- FLOATING PARTICLES ---- */
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}vw;
+      background: rgba(201,168,76,${Math.random()*0.4+0.1});
+      animation-duration: ${Math.random()*20+15}s;
+      animation-delay: -${Math.random()*20}s;
+    `;
+    document.body.appendChild(p);
+  }
+
+  /* ---- FIREWORKS ---- */
+  const fwc = document.getElementById('fw-canvas');
+  const fctx = fwc.getContext('2d');
+  fwc.width = window.innerWidth;
+  fwc.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    fwc.width = window.innerWidth;
+    fwc.height = window.innerHeight;
+  });
+
+  let particles_fw = [];
+  let fwRunning = false;
+  let fwTimer = null;
+
+  class FWParticle {
+    constructor(x, y, color) {
+      this.x = x; this.y = y;
+      this.color = color;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 5 + 2;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.life = 1;
+      this.decay = Math.random() * 0.02 + 0.012;
+      this.size = Math.random() * 3 + 1;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += 0.08;
+      this.vx *= 0.98;
+      this.life -= this.decay;
+    }
+    draw() {
+      fctx.globalAlpha = Math.max(0, this.life);
+      fctx.beginPath();
+      fctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      fctx.fillStyle = this.color;
+      fctx.fill();
+    }
+  }
+
+  const fwColors = ['#ffd700','#ff6b6b','#c9a84c','#1abc9c','#a855f7','#f0d080','#ffffff'];
+
+  function burst(x, y) {
+    const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+    for (let i = 0; i < 80; i++) particles_fw.push(new FWParticle(x, y, color));
+  }
+
+  function fwLoop() {
+    if (!fwRunning) return;
+    fctx.clearRect(0, 0, fwc.width, fwc.height);
+    particles_fw = particles_fw.filter(p => p.life > 0);
+    particles_fw.forEach(p => { p.update(); p.draw(); });
+    fctx.globalAlpha = 1;
+    requestAnimationFrame(fwLoop);
+  }
+
+  function launchFireworks() {
+    if (fwRunning) return;
+    fwRunning = true;
+    fwLoop();
+    let count = 0;
+    const interval = setInterval(() => {
+      const x = Math.random() * fwc.width * 0.8 + fwc.width * 0.1;
+      const y = Math.random() * fwc.height * 0.5 + 50;
+      burst(x, y);
+      count++;
+      if (count >= 14) {
+        clearInterval(interval);
+        setTimeout(() => { fwRunning = false; fctx.clearRect(0,0,fwc.width,fwc.height); }, 3000);
+      }
+    }, 250);
+  }
+
+  /* ---- SCROLL FADE-IN ---- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.dua-card, .wish-box, .section-title').forEach(el => {
+    el.style.cssText += 'opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease;';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
